@@ -55,6 +55,7 @@ const benefits = [
 
 export function HomeBenefits() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [transitionEnabled, setTransitionEnabled] = useState(true);
 
   useEffect(() => {
     const interval = window.setInterval(() => {
@@ -65,7 +66,8 @@ export function HomeBenefits() {
       ) {
         return;
       }
-      setActiveIndex((index) => (index + 1) % benefits.length);
+      setTransitionEnabled(true);
+      setActiveIndex((index) => index + 1);
     }, 4500);
 
     return () => window.clearInterval(interval);
@@ -76,13 +78,20 @@ export function HomeBenefits() {
       <div className="mx-auto w-[calc(100%-2rem)] max-w-[1340px] sm:w-[calc(100%-3rem)]">
         <div className="overflow-hidden md:overflow-visible">
           <div
-            className="home-benefits-track flex motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-in-out md:grid md:grid-cols-3 md:gap-8"
+            className={`home-benefits-track flex md:grid md:grid-cols-3 md:gap-8 ${transitionEnabled ? "motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-in-out" : ""}`}
             style={{ "--benefit-index": activeIndex } as CSSProperties}
+            onTransitionEnd={(event) => {
+              if (event.target === event.currentTarget && activeIndex === benefits.length) {
+                setTransitionEnabled(false);
+                setActiveIndex(0);
+              }
+            }}
           >
-            {benefits.map((benefit) => (
+            {[...benefits, benefits[0]].map((benefit, index) => (
               <article
-                className="flex w-full shrink-0 items-start gap-4 px-1 md:w-auto md:shrink"
-                key={benefit.title}
+                className={`flex w-full shrink-0 items-start gap-4 px-1 md:w-auto md:shrink ${index === benefits.length ? "motion-reduce:hidden md:hidden" : ""}`}
+                key={`${benefit.title}-${index}`}
+                aria-hidden={index === benefits.length ? true : undefined}
               >
                 <span className="grid size-12 shrink-0 place-items-center rounded-full bg-white text-[#075c6b] [&_svg]:size-6">
                   {benefit.icon}
