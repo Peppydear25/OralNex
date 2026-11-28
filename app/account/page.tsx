@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "Your Account",
   description:
     "Sign in or create an OralNex account to track medical-equipment orders, manage addresses, and view purchase history.",
+  robots: { index: false, follow: false },
 };
 
 export default async function AccountPage({

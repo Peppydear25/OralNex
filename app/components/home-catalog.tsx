@@ -6,7 +6,7 @@ import { useCatalog } from "../data/catalog-store";
 import { CategoryCards } from "./category-cards";
 
 export function HomeCatalog() {
-  const { products, collections, catalogLoading, catalogError, retryCatalog } = useCatalog();
+  const { collections, catalogLoading, catalogError, retryCatalog } = useCatalog();
   const [snapshot, setSnapshot] = useState<ReturnType<typeof readHomeCatalogCache>>(null);
 
   useEffect(() => {
@@ -20,10 +20,7 @@ export function HomeCatalog() {
   // This snapshot is for homepage browsing only; cart and checkout use the provider's data.
   if ((catalogLoading || catalogError) && snapshot) {
     return (
-      <CategoryCards
-        collections={snapshot.catalog.collections}
-        products={snapshot.catalog.products}
-      />
+      <CategoryCards collections={snapshot.catalog.collections} />
     );
   }
 
@@ -63,5 +60,5 @@ export function HomeCatalog() {
       </div>
     );
   }
-  return <CategoryCards collections={collections} products={products} />;
+  return <CategoryCards collections={collections} />;
 }

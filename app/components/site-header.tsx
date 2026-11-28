@@ -11,7 +11,7 @@ import { useCart } from "../data/cart-store";
 const CartDrawer = dynamic(() => import("./cart-drawer").then((module) => module.CartDrawer));
 
 const navItems = [
-  { label: "Shop supplies", href: "/shop" },
+  { label: "Gloves & Masks", href: "/shop" },
   { label: "Our story", href: "/about" },
   { label: "Contact us", href: "/contact" },
 ];

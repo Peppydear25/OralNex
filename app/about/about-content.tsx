@@ -28,11 +28,11 @@ export function AboutContent() {
             </h2>
             <p className="mt-4 text-slate-600">
               Our catalog centers on disposable gloves and face masks. Browse{" "}
-              <Link href="/shop?category=gloves" className={textLink}>
+              <Link href="/shop/gloves" className={textLink}>
                 nitrile exam gloves
               </Link>{" "}
               for available sizes and colors, or explore{" "}
-              <Link href="/shop?category=masks" className={textLink}>
+              <Link href="/shop/masks" className={textLink}>
                 surgical face masks
               </Link>
               . Each product page shows its current options, specifications, and packaging details

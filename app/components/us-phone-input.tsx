@@ -25,7 +25,7 @@ export function USPhoneInput({
         name="phone"
         type="tel"
         inputMode="numeric"
-        autoComplete="tel-national"
+        autoComplete="ttertel-national"
         placeholder={placeholder}
         minLength={10}
         maxLength={10}

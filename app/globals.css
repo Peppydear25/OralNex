@@ -85,6 +85,19 @@
   margin-inline: auto;
 }
 
+.home-hero::before {
+  content: "";
+  position: absolute;
+  width: 105%;
+  aspect-ratio: 1;
+  right: -55%;
+  top: -35%;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #d7eef0, #b8dfe3);
+  pointer-events: none;
+  z-index: 0;
+}
+
 /* Align homepage navigation with the centered storefront content. */
 .homepage > header > div {
   width: calc(100% - 2 * clamp(1rem, 4vw, 5rem));
@@ -103,10 +116,6 @@
   -webkit-appearance: none;
 }
 
-.home-category-card {
-  background: linear-gradient(120deg, #f2fafb 0%, #e3f3f4 48%, #cce9ec 100%);
-}
-
 .home-benefits-track {
   transform: translateX(calc(var(--benefit-index) * -100%));
 }
@@ -123,15 +132,6 @@
     gap: 1.5rem;
     transform: none;
   }
-}
-
-.home-category-card::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 0 22%;
-  border-top-left-radius: 100% 100%;
-  background: linear-gradient(135deg, rgb(14 150 170 / 4%), rgb(8 120 140 / 14%));
-  pointer-events: none;
 }
 
 .home-about {

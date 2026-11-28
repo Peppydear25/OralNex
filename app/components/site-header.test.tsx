@@ -47,7 +47,7 @@ describe("SiteHeader", () => {
   it("identifies the active page and keeps navigation controls accessible", () => {
     const html = renderToStaticMarkup(<SiteHeader />);
 
-    expect(html).toMatch(/<a[^>]*aria-current="page"[^>]*href="\/shop"[^>]*>Shop supplies<\/a>/);
+    expect(html).toMatch(/<a[^>]*aria-current="page"[^>]*href="\/shop"[^>]*>Gloves &amp; Masks<\/a>/);
     expect(html).toContain('aria-label="Main navigation"');
     expect(html).toContain('aria-label="Mobile navigation"');
     expect(html).toContain('aria-label="Open navigation"');

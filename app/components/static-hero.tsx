@@ -2,8 +2,8 @@ import Image from "next/image";
 
 export function StaticHero() {
   return (
-    <div className="grid w-full overflow-hidden bg-white lg:grid-cols-2">
-      <div className="flex min-w-0 flex-col justify-center px-[clamp(1rem,4vw,5rem)] py-10 sm:py-14 lg:py-20">
+    <div className="home-hero relative isolate grid w-full overflow-hidden bg-[#eaf7f8] lg:grid-cols-2">
+      <div className="relative z-10 flex min-w-0 flex-col justify-center px-[clamp(1rem,4vw,5rem)] py-10 sm:py-14 lg:py-20">
         <p className="flex items-center gap-3 text-xs font-semibold uppercase leading-5 text-[#08788c]">
           <span className="h-0.5 w-8 shrink-0 bg-[#0e96aa]" aria-hidden="true" />
           Outlasting the middle man
@@ -15,7 +15,7 @@ export function StaticHero() {
           Shop disposable gloves and face masks for dental practices, clinics, and everyday care.
         </p>
       </div>
-      <div className="relative aspect-[4/3] min-w-0 lg:aspect-auto lg:min-h-[560px]">
+      <div className="relative z-10 aspect-[4/3] min-w-0 overflow-hidden rounded-tl-[38%] lg:aspect-auto lg:min-h-[560px] lg:rounded-bl-[38%] lg:rounded-tl-[38%]">
         <picture className="absolute inset-0 block">
           <source media="(max-width: 1023px)" srcSet="/hero-mobile.webp" type="image/webp" />
           <Image

@@ -7,7 +7,6 @@ import { BuyerAccountProvider } from "./data/buyer-account-store";
 import { CartProvider } from "./data/cart-store";
 import { BUSINESS_ADDRESS } from "../lib/business";
 import { ConnectivityStatus } from "./components/connectivity-status";
-import { StorefrontUnavailable } from "./components/storefront-unavailable";
 import { isStandaloneRoute } from "../lib/routing/standalone-routes";
 import "./globals.css";
 
@@ -75,6 +74,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const adminRoute = pathname === "/admin";
   const homeRoute = pathname === "/";
   const initialCatalog = standalone || adminRoute || homeRoute ? null : await getPublicCatalog();
+  if (!standalone && !adminRoute && !homeRoute && !initialCatalog) {
+    throw new Error("The public catalog is unavailable.");
+  }
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -101,16 +103,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     description: siteDescription,
     publisher: { "@id": `${siteUrl}/#organization` },
   };
-
-  if (!standalone && !adminRoute && !homeRoute && !initialCatalog) {
-    return (
-      <html lang="en" className={inter.variable}>
-        <body>
-          <StorefrontUnavailable />
-        </body>
-      </html>
-    );
-  }
 
   return (
     <html lang="en" className={inter.variable} data-scroll-behavior="smooth">

@@ -21,7 +21,7 @@ async function HomeCategories() {
   if (!catalog) {
     return <p className="text-sm text-slate-600">Categories are temporarily unavailable.</p>;
   }
-  return <CategoryCards collections={catalog.collections} products={catalog.products} />;
+  return <CategoryCards collections={catalog.collections} />;
 }
 
 export default function Home() {
@@ -40,7 +40,10 @@ export default function Home() {
       >
         <div className="mb-6 text-center sm:mb-8">
           <div>
-            <span className="mx-auto mb-4 block h-1 w-14 rounded-full bg-[#08788c]" aria-hidden="true" />
+            <span
+              className="mx-auto mb-4 block h-1 w-14 rounded-full bg-[#08788c]"
+              aria-hidden="true"
+            />
             <h2
               className="text-3xl font-semibold leading-tight text-[#172d36] sm:text-4xl"
               id="categories-title"
