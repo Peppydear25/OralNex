@@ -27,7 +27,7 @@ export function SiteHeader() {
   return (
     <>
       {pathname === "/" && (
-        <p className="m-0 flex min-h-8 items-center justify-center bg-brand-dark px-4 py-1 text-center text-xs font-semibold text-white sm:text-sm">
+        <p className="m-0 flex min-h-8 items-center justify-center bg-[#075c6b] px-4 py-1 text-center text-xs font-semibold text-white sm:text-sm">
           Call 6462562551 to place your order
         </p>
       )}

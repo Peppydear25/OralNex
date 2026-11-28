@@ -38,9 +38,9 @@ export default function Home() {
         id="categories"
         aria-labelledby="categories-title"
       >
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 sm:mb-8 sm:items-end">
+        <div className="mb-6 text-center sm:mb-8">
           <div>
-            <span className="mb-4 block h-1 w-14 rounded-full bg-[#08788c]" aria-hidden="true" />
+            <span className="mx-auto mb-4 block h-1 w-14 rounded-full bg-[#08788c]" aria-hidden="true" />
             <h2
               className="text-3xl font-semibold leading-tight text-[#172d36] sm:text-4xl"
               id="categories-title"
@@ -48,12 +48,6 @@ export default function Home() {
               Shop by category
             </h2>
           </div>
-          <Link
-            className="inline-flex min-h-11 items-center gap-3 text-sm font-semibold text-[#08788c] no-underline hover:text-[#066678] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#08788c]"
-            href="/shop"
-          >
-            View all categories <span aria-hidden="true">&rarr;</span>
-          </Link>
         </div>
         <Suspense fallback={<p className="text-sm text-slate-600">Loading categories…</p>}>
           <HomeCategories />
@@ -63,7 +57,7 @@ export default function Home() {
       <HomeBenefits />
 
       <section
-        className="home-container my-12 grid items-center gap-7 sm:my-16 lg:grid-cols-2 lg:gap-12"
+        className="mx-auto my-12 grid w-[calc(100%-2rem)] max-w-[1280px] items-center gap-7 sm:my-16 sm:w-[calc(100%-3rem)] lg:grid-cols-2 lg:gap-10"
         aria-labelledby="featured-gloves-title"
       >
         <div className="overflow-hidden rounded-2xl bg-[#eaf5f6]">
@@ -72,7 +66,7 @@ export default function Home() {
             alt="OralNex nitrile exam gloves packaging artwork"
             width={1600}
             height={666}
-            sizes="(min-width: 1024px) 50vw, 100vw"
+            sizes="(min-width: 1024px) 620px, 100vw"
             className="aspect-[16/9] w-full object-cover object-center"
           />
         </div>
@@ -113,9 +107,8 @@ export default function Home() {
             Outlasting the <span className="text-[#08788c]">middle man.</span>
           </h2>
           <p className="mx-auto mt-5 max-w-[52ch] text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
-            OralNex makes it straightforward to shop nitrile exam gloves and disposable surgical
-            face masks for dental practices, clinics, and everyday care. Compare product details and
-            box quantities before you order.
+            Shop nitrile exam gloves and disposable surgical face masks at OralNex. Compare product
+            details and box quantities for dental practices, clinics, and everyday care.
           </p>
           <Link
             href="/about"
