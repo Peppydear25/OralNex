@@ -76,7 +76,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             No products are available in this category yet. Please check back soon.
           </p>
         ) : (
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {products.map((product) => (
               <ProductCard key={product.slug} product={product} />
             ))}

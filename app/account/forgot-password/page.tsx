@@ -7,6 +7,7 @@ import { ForgotPasswordPanel } from "./forgot-password-panel";
 export const metadata: Metadata = {
   title: "Reset Your Password",
   description: "Request password-reset instructions for your OralNex buyer account.",
+  alternates: { canonical: "/account/forgot-password" },
   robots: { index: false, follow: false },
 };
 

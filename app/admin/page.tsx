@@ -7,6 +7,7 @@ import { AdminAuthFeedback } from "./auth-feedback";
 
 export const metadata: Metadata = {
   title: "Inventory Dashboard",
+  alternates: { canonical: "/admin" },
   robots: { index: false, follow: false },
 };
 

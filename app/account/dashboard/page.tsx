@@ -7,6 +7,7 @@ import { requireBuyer } from "../auth";
 export const metadata: Metadata = {
   title: "My Account",
   description: "Review OralNex orders, delivery tracking, addresses, and customer account details.",
+  alternates: { canonical: "/account/dashboard" },
   robots: { index: false, follow: false },
 };
 

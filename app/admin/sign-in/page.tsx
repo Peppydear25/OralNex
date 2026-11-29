@@ -5,6 +5,7 @@ import { AdminSignInForm } from "./sign-in-form";
 
 export const metadata: Metadata = {
   title: "Admin Sign In",
+  alternates: { canonical: "/admin/sign-in" },
   robots: { index: false, follow: false },
 };
 export default async function AdminSignInPage({

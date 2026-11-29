@@ -7,6 +7,7 @@ import { easypostReady } from "../../lib/shipping/easypost-rates";
 export const metadata: Metadata = {
   title: "Checkout",
   description: "Review your OralNex medical-equipment order and delivery details.",
+  alternates: { canonical: "/checkout" },
   robots: { index: false, follow: false },
 };
 

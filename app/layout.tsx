@@ -29,7 +29,6 @@ export const metadata: Metadata = {
     template: "%s | OralNex",
   },
   description: siteDescription,
-  alternates: { canonical: "/" },
   applicationName: siteName,
   category: "Dental and medical supplies",
   creator: siteName,

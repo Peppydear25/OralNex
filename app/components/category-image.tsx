@@ -24,12 +24,14 @@ export function CategoryImage({
   alt = "",
   sizes = "(min-width: 1740px) 788px, (min-width: 640px) 48vw, 94vw",
   animate = false,
+  fit = "cover",
   loading,
 }: {
   src: string;
   alt?: string;
   sizes?: string;
   animate?: boolean;
+  fit?: "cover" | "contain";
   loading?: "eager" | "lazy";
 }) {
   const [failed, setFailed] = useState(false);
@@ -40,9 +42,11 @@ export function CategoryImage({
       className={
         failed
           ? "object-contain p-8"
-          : animate
-            ? "object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.025] motion-safe:group-focus-visible:scale-[1.025]"
-            : "object-cover"
+          : fit === "contain"
+            ? "object-contain p-4 sm:p-5"
+            : animate
+              ? "object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.025] motion-safe:group-focus-visible:scale-[1.025]"
+              : "object-cover"
       }
       src={imageSrc}
       alt={alt}

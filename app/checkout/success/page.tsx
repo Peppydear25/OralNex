@@ -36,6 +36,7 @@ function ReceiptRow({
 
 export const metadata: Metadata = {
   title: "Order confirmation",
+  alternates: { canonical: "/checkout/success" },
   robots: { index: false, follow: false },
 };
 

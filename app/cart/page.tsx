@@ -5,6 +5,7 @@ import { CartView } from "./cart-view";
 
 export const metadata: Metadata = {
   title: "Shopping Cart",
+  alternates: { canonical: "/cart" },
   robots: { index: false, follow: false },
 };
 
