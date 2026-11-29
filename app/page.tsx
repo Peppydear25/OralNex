@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Suspense } from "react";
 import { StaticHero } from "./components/static-hero";
 import { CategoryCards } from "./components/category-cards";
 import { HomeBenefits } from "./components/home-benefits";
@@ -16,15 +15,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-async function HomeCategories() {
+export default async function Home() {
   const catalog = await getPublicCatalog();
-  if (!catalog) {
-    return <p className="text-sm text-slate-600">Categories are temporarily unavailable.</p>;
-  }
-  return <CategoryCards collections={catalog.collections} />;
-}
 
-export default function Home() {
   return (
     <main className="homepage min-w-0 w-full overflow-x-clip">
       <SiteHeader />
@@ -52,9 +45,11 @@ export default function Home() {
             </h2>
           </div>
         </div>
-        <Suspense fallback={<p className="text-sm text-slate-600">Loading categories…</p>}>
-          <HomeCategories />
-        </Suspense>
+        {catalog ? (
+          <CategoryCards collections={catalog.collections} />
+        ) : (
+          <p className="text-sm text-slate-600">Categories are temporarily unavailable.</p>
+        )}
       </section>
 
       <HomeBenefits />
