@@ -5,7 +5,7 @@ import { BUSINESS_ADDRESS, BUSINESS_CONTACT } from "../../lib/business";
 export function SiteFooter() {
   return (
     <footer
-      className="border-t border-slate-200 bg-[#e8f4f6] font-sans text-[#172d36] antialiased"
+      className="border-t border-slate-200 bg-[#f5f5f5] font-sans text-[#172d36] antialiased"
       id="about"
     >
       <div className="mx-auto w-[calc(100%-3rem)] max-w-[1280px] pt-14 pb-6 max-sm:w-[calc(100%-1.75rem)] max-sm:pt-9">

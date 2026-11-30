@@ -56,51 +56,31 @@ export default async function Home() {
 
       {catalog && <FeaturedProducts products={catalog.products} />}
 
-      <section
-        className="border-y border-[#d9e9ec] bg-[#f5fafb] py-14 sm:py-20"
-        aria-labelledby="product-spotlight-title"
-      >
-        <div className="mx-auto w-[calc(100%-2rem)] max-w-[1280px] sm:w-[calc(100%-3rem)]">
-          <div className="mb-8 text-center sm:mb-10">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#08788c]">
-              A closer look
-            </p>
+      <section className="bg-[#ffffff] py-12 sm:py-16" aria-labelledby="product-spotlight-title">
+        <div className="mx-auto grid w-[calc(100%-2rem)] max-w-[1304px] items-center gap-8 sm:w-[calc(100%-3rem)] lg:grid-cols-2 lg:gap-10">
+          <Image
+            src="/product-spotlight.jpeg"
+            alt="OralNex nitrile exam gloves product packaging"
+            width={1200}
+            height={896}
+            sizes="(min-width: 1024px) 640px, 100vw"
+            className="h-auto w-full"
+          />
+          <div className="max-w-[600px]">
             <h2
               id="product-spotlight-title"
-              className="mt-2 text-3xl font-semibold leading-tight text-[#172d36] sm:text-4xl"
+              className="text-3xl font-normal leading-tight text-[#172d36]"
             >
-              Product Spotlight
+              OralNex
             </h2>
-          </div>
-          <div className="grid items-center gap-8 rounded-3xl border border-[#dcebed] bg-white p-4 shadow-[0_16px_40px_rgba(15,45,55,.04)] sm:p-7 lg:grid-cols-2 lg:gap-12 lg:p-9">
-            <div className="overflow-hidden rounded-2xl">
-              <Image
-                src="/Glove1.jpg"
-                alt="OralNex nitrile exam gloves packaging artwork"
-                width={1600}
-                height={666}
-                sizes="(min-width: 1024px) 620px, 100vw"
-                className="h-auto w-full"
-              />
-            </div>
-            <div className="max-w-[540px] px-2 pb-3 sm:px-3 lg:py-6">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#08788c]">
-                OralNex essential
-              </p>
-              <h3 className="mt-3 text-2xl font-semibold leading-tight text-[#172d36] sm:text-3xl">
-                Nitrile Exam Gloves
-              </h3>
-              <p className="mt-5 text-sm leading-7 text-slate-600 sm:text-base">
-                Black OralNex nitrile exam gloves are single-use, powder-free, non-sterile, and
-                latex-free, offering an ambidextrous fit with reliable sensitivity and protection
-                for routine exams and general care.
-              </p>
-              <div className="mt-6 flex flex-wrap gap-2 text-xs font-semibold text-[#075c6b] sm:text-sm">
-                <span className="rounded-full bg-[#e8f4f6] px-3 py-2">Powder-free</span>
-                <span className="rounded-full bg-[#e8f4f6] px-3 py-2">Latex-free</span>
-                <span className="rounded-full bg-[#e8f4f6] px-3 py-2">Ambidextrous</span>
-              </div>
-            </div>
+            <h3 className="mt-5 text-xl font-bold uppercase leading-tight text-[#172d36]">
+              Nitrile Exam Gloves
+            </h3>
+            <p className="mt-6 text-lg leading-7 text-[#172d36]">
+              Black OralNex nitrile exam gloves are single-use, powder-free, non-sterile, and
+              latex-free, offering an ambidextrous fit with reliable sensitivity and protection for
+              routine exams and general care.
+            </p>
           </div>
         </div>
       </section>
@@ -113,9 +93,6 @@ export default async function Home() {
           >
             Why Choose OralNex?
           </h2>
-          <p className="mx-auto mt-3 max-w-[58ch] text-sm leading-6 text-slate-600 sm:text-base">
-            Useful information and clear choices from product page to checkout.
-          </p>
         </div>
         <div className="grid gap-5 md:grid-cols-3 md:gap-6">
           <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
