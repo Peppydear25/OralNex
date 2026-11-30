@@ -12,9 +12,8 @@ export function StaticHero() {
           Nitrile Exam Gloves &amp; Surgical Face Masks
         </h1>
         <p className="mt-5 max-w-[48ch] text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
-          We supply disposable gloves and face masks for dental practices, clinics, and everyday
-          care. Compare box quantities and prices before checkout, with delivery details shown as
-          you order.
+          Shop nitrile exam gloves and disposable surgical face masks for dental practices, clinics,
+          and everyday care. Compare box quantities and prices before ordering.
         </p>
       </div>
       <div className="relative z-10 aspect-[4/3] min-w-0 overflow-hidden rounded-tl-[38%] lg:aspect-auto lg:min-h-[560px] lg:rounded-bl-[38%] lg:rounded-tl-[38%]">
