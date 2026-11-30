@@ -18,18 +18,18 @@ export function CategoryCards({
   }
 
   return (
-    <div className="mx-auto grid w-full max-w-[900px] grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8">
+    <div className="mx-auto grid w-full max-w-[900px] grid-cols-2 gap-3 sm:gap-8">
       {collections.map((category, index) => (
         <Link
           className="group flex w-full min-w-0 flex-col items-center gap-4 text-center text-[#172d36] no-underline focus-visible:rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#08788c] sm:gap-5"
           href={`/shop/${encodeURIComponent(category.slug)}`}
           key={category.slug}
         >
-          <span className="relative block aspect-[3/2] w-full overflow-hidden bg-white">
+          <span className="relative block aspect-square w-full overflow-hidden bg-white sm:aspect-[3/2]">
             <CategoryImage
               key={category.image}
               src={category.image}
-              sizes="(min-width: 1280px) 434px, (min-width: 640px) 48vw, 92vw"
+              sizes="(min-width: 1280px) 434px, (min-width: 640px) 48vw, 45vw"
               loading={index < eagerImages ? "eager" : "lazy"}
               fit="contain"
             />

@@ -32,17 +32,9 @@ export default async function Home() {
         id="categories"
         aria-labelledby="categories-title"
       >
-        <div className="mb-6 text-center sm:mb-8">
-          <div>
-            <span
-              className="mx-auto mb-4 block h-1 w-14 rounded-full bg-[#08788c]"
-              aria-hidden="true"
-            />
-            <h2 className="sr-only" id="categories-title">
-              Shop by category
-            </h2>
-          </div>
-        </div>
+        <h2 className="sr-only" id="categories-title">
+          Shop by category
+        </h2>
         {catalog ? (
           <CategoryCards collections={catalog.collections} />
         ) : (
