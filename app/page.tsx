@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { FileText, Phone, ShoppingBasket } from "lucide-react";
 import { StaticHero } from "./components/static-hero";
 import { CategoryCards } from "./components/category-cards";
 import { FeaturedProducts } from "./components/featured-products";
@@ -77,9 +78,9 @@ export default async function Home() {
               Nitrile Exam Gloves
             </h3>
             <p className="mt-6 text-lg leading-7 text-[#172d36]">
-              Black OralNex nitrile exam gloves are single-use, powder-free, non-sterile, and
-              latex-free, offering an ambidextrous fit with reliable sensitivity and protection for
-              routine exams and general care.
+              OralNex nitrile exam gloves are single-use, powder-free, non-sterile, and latex-free,
+              offering an ambidextrous fit with reliable sensitivity and protection for routine
+              exams and general care.
             </p>
           </div>
         </div>
@@ -95,60 +96,36 @@ export default async function Home() {
           </h2>
         </div>
         <div className="grid gap-5 md:grid-cols-3 md:gap-6">
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+          <div className="flex flex-col items-center rounded-2xl border border-slate-200 bg-white p-6 text-center sm:p-8">
             <span
               className="grid size-12 place-items-center rounded-xl bg-[#e8f4f6] text-[#08788c]"
               aria-hidden="true"
             >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                className="size-6"
-              >
-                <path d="M4 5h16v14H4zM8 9h8M8 13h8M8 17h5" />
-              </svg>
+              <FileText className="size-6" strokeWidth={1.8} />
             </span>
             <h3 className="mt-5 text-lg font-semibold text-[#172d36]">Details you can compare</h3>
             <p className="mt-2 text-sm leading-6 text-slate-600">
               Review product specifications, available options, and packaging before you choose.
             </p>
           </div>
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+          <div className="flex flex-col items-center rounded-2xl border border-slate-200 bg-white p-6 text-center sm:p-8">
             <span
               className="grid size-12 place-items-center rounded-xl bg-[#e8f4f6] text-[#08788c]"
               aria-hidden="true"
             >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                className="size-6"
-              >
-                <path d="M3 7h18M5 7l1 12h12l1-12M9 11v4M15 11v4M8 7l2-3h4l2 3" />
-              </svg>
+              <ShoppingBasket className="size-6" strokeWidth={1.8} />
             </span>
             <h3 className="mt-5 text-lg font-semibold text-[#172d36]">Clear ordering</h3>
             <p className="mt-2 text-sm leading-6 text-slate-600">
               See quantities and prices before checkout, with delivery options shown as you order.
             </p>
           </div>
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+          <div className="flex flex-col items-center rounded-2xl border border-slate-200 bg-white p-6 text-center sm:p-8">
             <span
               className="grid size-12 place-items-center rounded-xl bg-[#e8f4f6] text-[#08788c]"
               aria-hidden="true"
             >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                className="size-6"
-              >
-                <path d="M6 4h4l1 4-2 2a15 15 0 0 0 5 5l2-2 4 1v4a2 2 0 0 1-2 2C10 20 4 14 4 6a2 2 0 0 1 2-2Z" />
-              </svg>
+              <Phone className="size-6" strokeWidth={1.8} />
             </span>
             <h3 className="mt-5 text-lg font-semibold text-[#172d36]">Support when you need it</h3>
             <p className="mt-2 text-sm leading-6 text-slate-600">
