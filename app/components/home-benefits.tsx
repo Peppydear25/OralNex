@@ -72,7 +72,7 @@ export function HomeBenefits() {
   }, []);
 
   return (
-    <section className="bg-[#075c6b] py-9 text-white sm:py-11" aria-label="Why shop with OralNex">
+    <section className="bg-[#0f9fb1] py-9 text-white sm:py-11" aria-label="Why shop with OralNex">
       <div className="mx-auto w-[calc(100%-2rem)] max-w-[1340px] sm:w-[calc(100%-3rem)]">
         <div className="overflow-hidden md:overflow-visible">
           <div
