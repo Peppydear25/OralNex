@@ -13,7 +13,7 @@ export function ShopCategories() {
           Explore OralNex
         </p>
         <h2
-          className="text-3xl font-semibold tracking-tight text-[#172d36] sm:text-4xl"
+          className="text-2xl font-semibold tracking-tight text-[#172d36] sm:text-4xl"
           id="shop-category-title"
         >
           Shop by category

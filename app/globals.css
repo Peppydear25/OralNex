@@ -56,6 +56,11 @@
   }
 
   @media (max-width: 640px) {
+    body {
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
     input:not([type="checkbox"]):not([type="radio"]),
     select,
     textarea {

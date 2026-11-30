@@ -18,20 +18,20 @@ export function CategoryCards({
   }
 
   return (
-    <div className="mx-auto grid max-w-[800px] grid-cols-2 justify-items-center gap-x-5 gap-y-8 sm:gap-x-10 sm:gap-y-10 lg:max-w-[840px]">
+    <div className="mx-auto grid w-full max-w-[900px] grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8">
       {collections.map((category, index) => (
         <Link
-          className="group flex w-full max-w-[360px] min-w-0 flex-col items-center gap-4 text-center text-[#172d36] no-underline focus-visible:rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#08788c] sm:gap-5 lg:max-w-[380px]"
+          className="group flex w-full min-w-0 flex-col items-center gap-4 text-center text-[#172d36] no-underline focus-visible:rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#08788c] sm:gap-5"
           href={`/shop/${encodeURIComponent(category.slug)}`}
           key={category.slug}
         >
-          <span className="relative block aspect-square w-full overflow-hidden rounded-full bg-[#e8f4f6] ring-1 ring-[#d6e9ec] transition-shadow group-hover:ring-2 group-hover:ring-[#08788c] group-focus-visible:ring-2 group-focus-visible:ring-[#08788c]">
+          <span className="relative block aspect-[3/2] w-full overflow-hidden bg-white">
             <CategoryImage
               key={category.image}
               src={category.image}
-              sizes="(min-width: 1024px) 380px, (min-width: 768px) 360px, (min-width: 640px) 40vw, 45vw"
+              sizes="(min-width: 1280px) 434px, (min-width: 640px) 48vw, 92vw"
               loading={index < eagerImages ? "eager" : "lazy"}
-              animate
+              fit="contain"
             />
           </span>
           <h3 className="text-base font-semibold leading-tight underline decoration-1 underline-offset-4 sm:text-xl">

@@ -8,7 +8,7 @@ export function StaticHero() {
           <span className="h-0.5 w-8 shrink-0 bg-[#0e96aa]" aria-hidden="true" />
           Outlasting the middle man
         </p>
-        <h1 className="mt-5 max-w-[18ch] text-4xl font-medium leading-[1.08] text-[#172d36] sm:mt-6 sm:text-5xl lg:text-6xl">
+        <h1 className="mt-5 max-w-[18ch] text-3xl font-medium leading-[1.12] text-[#172d36] sm:mt-6 sm:text-5xl sm:leading-[1.08] lg:text-6xl">
           Nitrile Exam Gloves &amp; Surgical Face Masks
         </h1>
         <p className="mt-5 max-w-[48ch] text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">

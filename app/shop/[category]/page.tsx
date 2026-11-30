@@ -63,7 +63,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         <Link href="/shop" className="text-sm font-semibold text-[#08788c]">
           ← All categories
         </Link>
-        <h1 className="mt-5 text-3xl font-semibold text-[#172d36] sm:text-4xl">
+        <h1 className="mt-5 text-2xl font-semibold text-[#172d36] sm:text-4xl">
           {copy?.title ?? collection.name}
         </h1>
         {!copy && (

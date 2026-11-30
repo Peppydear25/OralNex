@@ -38,10 +38,7 @@ export default async function Home() {
               className="mx-auto mb-4 block h-1 w-14 rounded-full bg-[#08788c]"
               aria-hidden="true"
             />
-            <h2
-              className="text-3xl font-semibold leading-tight text-[#172d36] sm:text-4xl"
-              id="categories-title"
-            >
+            <h2 className="sr-only" id="categories-title">
               Shop by category
             </h2>
           </div>
@@ -70,14 +67,14 @@ export default async function Home() {
           <div className="max-w-[600px]">
             <h2
               id="product-spotlight-title"
-              className="text-3xl font-normal leading-tight text-[#172d36]"
+              className="text-xl font-normal leading-tight text-[#172d36] sm:text-2xl"
             >
               OralNex
             </h2>
-            <h3 className="mt-5 text-xl font-bold uppercase leading-tight text-[#172d36]">
+            <h3 className="mt-4 text-base font-bold uppercase leading-tight text-[#172d36] sm:text-lg">
               Nitrile Exam Gloves
             </h3>
-            <p className="mt-6 text-lg leading-7 text-[#172d36]">
+            <p className="mt-4 text-sm leading-6 text-[#172d36] sm:text-base sm:leading-7">
               OralNex nitrile exam gloves are single-use, powder-free, non-sterile, and latex-free,
               offering an ambidextrous fit with reliable sensitivity and protection for routine
               exams and general care.
@@ -90,44 +87,41 @@ export default async function Home() {
         <div className="mb-8 text-center sm:mb-10">
           <h2
             id="why-choose-oralnex-title"
-            className="text-3xl font-semibold leading-tight text-[#172d36] sm:text-4xl"
+            className="text-2xl font-semibold leading-tight text-[#172d36] sm:text-4xl"
           >
             Why Choose OralNex?
           </h2>
         </div>
         <div className="grid gap-5 md:grid-cols-3 md:gap-6">
           <div className="flex flex-col items-center rounded-2xl border border-slate-200 bg-white p-6 text-center sm:p-8">
-            <span
-              className="grid size-12 place-items-center rounded-xl bg-[#e8f4f6] text-[#08788c]"
-              aria-hidden="true"
-            >
-              <FileText className="size-6" strokeWidth={1.8} />
+            <span className="grid size-12 place-items-center text-black" aria-hidden="true">
+              <FileText className="size-9" strokeWidth={1.8} />
             </span>
-            <h3 className="mt-5 text-lg font-semibold text-[#172d36]">Details you can compare</h3>
+            <h3 className="mt-5 text-base font-semibold text-[#172d36] sm:text-lg">
+              Details you can compare
+            </h3>
             <p className="mt-2 text-sm leading-6 text-slate-600">
               Review product specifications, available options, and packaging before you choose.
             </p>
           </div>
           <div className="flex flex-col items-center rounded-2xl border border-slate-200 bg-white p-6 text-center sm:p-8">
-            <span
-              className="grid size-12 place-items-center rounded-xl bg-[#e8f4f6] text-[#08788c]"
-              aria-hidden="true"
-            >
-              <ShoppingBasket className="size-6" strokeWidth={1.8} />
+            <span className="grid size-12 place-items-center text-black" aria-hidden="true">
+              <ShoppingBasket className="size-9" strokeWidth={1.8} />
             </span>
-            <h3 className="mt-5 text-lg font-semibold text-[#172d36]">Clear ordering</h3>
+            <h3 className="mt-5 text-base font-semibold text-[#172d36] sm:text-lg">
+              Clear ordering
+            </h3>
             <p className="mt-2 text-sm leading-6 text-slate-600">
               See quantities and prices before checkout, with delivery options shown as you order.
             </p>
           </div>
           <div className="flex flex-col items-center rounded-2xl border border-slate-200 bg-white p-6 text-center sm:p-8">
-            <span
-              className="grid size-12 place-items-center rounded-xl bg-[#e8f4f6] text-[#08788c]"
-              aria-hidden="true"
-            >
-              <Phone className="size-6" strokeWidth={1.8} />
+            <span className="grid size-12 place-items-center text-black" aria-hidden="true">
+              <Phone className="size-9" strokeWidth={1.8} />
             </span>
-            <h3 className="mt-5 text-lg font-semibold text-[#172d36]">Support when you need it</h3>
+            <h3 className="mt-5 text-base font-semibold text-[#172d36] sm:text-lg">
+              Support when you need it
+            </h3>
             <p className="mt-2 text-sm leading-6 text-slate-600">
               Contact our team with questions about products, orders, or delivery.
             </p>
