@@ -77,8 +77,8 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           </p>
         ) : (
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {products.map((product) => (
-              <ProductCard key={product.slug} product={product} />
+            {products.map((product, index) => (
+              <ProductCard key={product.slug} product={product} eagerImage={index === 0} />
             ))}
           </div>
         )}

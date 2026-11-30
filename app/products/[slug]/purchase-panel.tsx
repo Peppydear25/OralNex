@@ -69,7 +69,7 @@ export function PurchasePanel({ product }: { product: Product }) {
   return (
     <div className="grid gap-6 sm:gap-7">
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1" aria-live="polite">
-        <strong className="text-[30px] font-semibold leading-none tracking-tight text-[#08788c] sm:text-[34px]">
+        <strong className="text-[25px] font-semibold leading-none tracking-tight text-[#08788c] sm:text-[28px]">
           {formatPrice(pricing.unitPrice)}
         </strong>
         {product.packaging && <small className="text-sm text-slate-500">per box</small>}
@@ -99,7 +99,7 @@ export function PurchasePanel({ product }: { product: Product }) {
             >
               <legend className="sr-only">{option.name}</legend>
               <span
-                className="flex min-h-10 items-center text-sm font-semibold text-slate-700"
+                className="flex min-h-10 items-center text-[13px] font-semibold text-slate-700 sm:text-sm"
                 aria-hidden="true"
               >
                 {option.name}:
@@ -125,7 +125,7 @@ export function PurchasePanel({ product }: { product: Product }) {
             <div className="flex flex-wrap gap-2" aria-label="Product attributes">
               {fixedOptions.map((option) => (
                 <span
-                  className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3.5 text-sm"
+                  className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3.5 text-[13px] sm:text-sm"
                   key={option.name}
                 >
                   <strong className="font-medium text-slate-500">{option.name}</strong>
@@ -136,8 +136,8 @@ export function PurchasePanel({ product }: { product: Product }) {
           )}
         </section>
       )}
-      <div className="grid grid-cols-[minmax(7.5rem,9rem)_minmax(0,1fr)] items-center gap-3 pt-1 sm:grid-cols-[minmax(8.5rem,10rem)_minmax(0,1fr)] sm:gap-3.5">
-        <div className="flex h-12 min-w-0 w-full overflow-hidden rounded-xl border border-slate-300 bg-white [&_button]:w-8 [&_button]:shrink-0 [&_button]:text-base [&_button:hover]:bg-slate-50 [&_input]:min-w-0 [&_input]:flex-1 [&_input]:border-x [&_input]:border-slate-200 [&_input]:text-center [&_input]:text-sm [&_input]:font-semibold [&_input]:outline-none sm:[&_button]:w-11 sm:[&_button]:text-lg">
+      <div className="grid grid-cols-[minmax(7.5rem,9rem)_minmax(0,1fr)] items-center gap-3 pt-1 sm:grid-cols-[minmax(8.5rem,10rem)_minmax(0,16rem)] sm:gap-3.5">
+        <div className="flex h-12 min-w-0 w-full overflow-hidden rounded-xl border border-slate-300 bg-white [&_button]:w-8 [&_button]:shrink-0 [&_button]:text-sm [&_button:hover]:bg-slate-50 [&_input]:min-w-0 [&_input]:flex-1 [&_input]:border-x [&_input]:border-slate-200 [&_input]:text-center [&_input]:text-[13px] [&_input]:font-semibold [&_input]:outline-none sm:[&_button]:w-11 sm:[&_button]:text-lg sm:[&_input]:text-sm">
           <button
             type="button"
             onClick={() => setSafeQuantity(quantity - 1)}
@@ -164,7 +164,7 @@ export function PurchasePanel({ product }: { product: Product }) {
           </button>
         </div>
         <button
-          className="min-h-12 min-w-0 whitespace-nowrap rounded-xl bg-[#08788c] px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#066475] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#08788c] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-600"
+          className="min-h-12 min-w-0 whitespace-nowrap rounded-xl bg-[#08788c] px-4 py-3 text-[13px] font-semibold text-white shadow-sm transition-colors hover:bg-[#066475] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#08788c] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-600 sm:text-sm"
           type="button"
           onClick={addToCart}
           disabled={!product.stock || !selectionAvailable}
@@ -236,7 +236,7 @@ function OptionButton({
 }) {
   return (
     <button
-      className={`min-h-10 rounded-lg border px-3 py-1.5 text-[13px] font-medium transition-colors duration-200 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400 ${selected ? "border-[#0a8d99] bg-[#0a8d99] text-white shadow-sm shadow-[#0a8d99]/15" : "border-slate-300 bg-white text-slate-700 hover:border-[#0a8d99]"}`}
+      className={`min-h-10 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors duration-200 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400 sm:text-[13px] ${selected ? "border-[#0a8d99] bg-[#0a8d99] text-white shadow-sm shadow-[#0a8d99]/15" : "border-slate-300 bg-white text-slate-700 hover:border-[#0a8d99]"}`}
       type="button"
       onClick={onSelect}
       disabled={unavailable}

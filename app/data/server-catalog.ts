@@ -53,9 +53,8 @@ const loadPublicCatalog = unstable_cache(
       return { catalog: { ...defaultCatalogState, ...catalog }, readAt: Date.now() };
     } catch (error) {
       reportServiceFailure("catalog.refresh", error);
-      // Explicit failure result prevents Next from dumping the callback and cache key.
-      // Never cache sample data or pretend an unavailable catalog is an empty store.
-      return { catalog: null, readAt: Date.now() };
+      // Let failed reads reject so a temporary outage cannot be cached for 15 seconds.
+      throw new Error("The public catalog refresh failed.");
     }
   },
   ["public-catalog-v4"],

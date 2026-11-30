@@ -71,9 +71,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const pathname = requestHeaders.get("x-oralnex-pathname") ?? "";
   const standalone = isStandaloneRoute(pathname);
   const adminRoute = pathname === "/admin";
-  const homeRoute = pathname === "/";
-  const initialCatalog = standalone || adminRoute || homeRoute ? null : await getPublicCatalog();
-  if (!standalone && !adminRoute && !homeRoute && !initialCatalog) {
+  const initialCatalog = standalone || adminRoute ? null : await getPublicCatalog();
+  if (!standalone && !adminRoute && !initialCatalog) {
     throw new Error("The public catalog is unavailable.");
   }
   const organizationSchema = {

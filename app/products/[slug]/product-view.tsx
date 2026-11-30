@@ -26,7 +26,7 @@ export function ProductView({ product }: { product: Product }) {
             images={product.images?.length ? product.images : [product.image]}
             onSale={Boolean(product.oldPrice && product.oldPrice > product.price)}
           />
-          <div className="min-w-0 [overflow-wrap:anywhere] [&_h1]:text-[clamp(29px,3vw,40px)] [&_h1]:font-semibold [&_h1]:leading-[1.16] [&_h1]:tracking-[-.035em]">
+          <div className="min-w-0 [overflow-wrap:anywhere] [&_h1]:text-[clamp(28px,2.5vw,32px)] [&_h1]:font-semibold [&_h1]:leading-[1.16] [&_h1]:tracking-[-.035em] max-sm:[&_h1]:text-2xl">
             <p className="mb-3 text-xs font-bold uppercase tracking-[.16em] text-[#08788c]">
               {product.category}
             </p>

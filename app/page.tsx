@@ -4,7 +4,6 @@ import { FileText, Phone, ShoppingBasket } from "lucide-react";
 import { StaticHero } from "./components/static-hero";
 import { CategoryCards } from "./components/category-cards";
 import { FeaturedProducts } from "./components/featured-products";
-import { HomeBenefits } from "./components/home-benefits";
 import { SiteFooter } from "./components/site-footer";
 import { SiteHeader } from "./components/site-header";
 import { getPublicCatalog } from "./data/server-catalog";
@@ -28,21 +27,25 @@ export default async function Home() {
       </section>
 
       <section
-        className="home-container my-12 sm:my-16"
+        className="home-container relative isolate my-12 py-8 sm:my-16 sm:py-12"
         id="categories"
         aria-labelledby="categories-title"
       >
         <h2 className="sr-only" id="categories-title">
           Shop by category
         </h2>
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 -z-10 block overflow-hidden text-center font-serif text-[clamp(2.75rem,10vw,10rem)] font-black italic leading-none tracking-[-0.07em] text-[#caf2f2] uppercase select-none"
+        >
+          Categories
+        </span>
         {catalog ? (
           <CategoryCards collections={catalog.collections} />
         ) : (
           <p className="text-sm text-slate-600">Categories are temporarily unavailable.</p>
         )}
       </section>
-
-      <HomeBenefits />
 
       {catalog && <FeaturedProducts products={catalog.products} />}
 

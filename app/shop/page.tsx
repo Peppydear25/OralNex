@@ -43,7 +43,10 @@ export default async function ShopPage({
       <SiteHeader />
       <main className="bg-white text-[#323232]">
         <h1 className="sr-only">Shop OralNex dental and medical supplies by category</h1>
-        <section className="store-container py-10 sm:py-14" aria-labelledby="shop-category-title">
+        <section
+          className="store-container pt-4 pb-10 sm:pt-6 sm:pb-14"
+          aria-labelledby="shop-category-title"
+        >
           <div className="mb-7 text-center sm:mb-9">
             <p className="mb-2 text-xs font-bold uppercase tracking-[.18em] text-[#08788c]">
               Explore OralNex
@@ -56,7 +59,7 @@ export default async function ShopPage({
             </h2>
             <div className="mx-auto mt-4 h-1 w-12 rounded-full bg-[#0a8d99]" aria-hidden="true" />
           </div>
-          <CategoryCards collections={catalog.collections} eagerImages={2} />
+          <CategoryCards collections={catalog.collections} eagerImages={2} compact />
         </section>
       </main>
       <SiteFooter />

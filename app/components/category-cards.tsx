@@ -5,9 +5,11 @@ import { CategoryImage } from "./category-image";
 export function CategoryCards({
   collections,
   eagerImages = 0,
+  compact = false,
 }: {
   collections: Collection[];
   eagerImages?: number;
+  compact?: boolean;
 }) {
   if (collections.length === 0) {
     return (
@@ -18,18 +20,20 @@ export function CategoryCards({
   }
 
   return (
-    <div className="mx-auto grid w-full max-w-[900px] grid-cols-2 gap-3 sm:gap-8">
+    <div
+      className={`relative z-10 mx-auto grid w-full max-w-[900px] grid-cols-2 justify-items-center gap-5 sm:gap-12 lg:gap-20 ${compact ? "pt-0" : "pt-20 sm:pt-28 lg:pt-36"}`}
+    >
       {collections.map((category, index) => (
         <Link
-          className="group flex w-full min-w-0 flex-col items-center gap-4 text-center text-[#172d36] no-underline focus-visible:rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#08788c] sm:gap-5"
+          className="group flex w-full max-w-[300px] min-w-0 flex-col items-center gap-4 text-center text-[#172d36] no-underline focus-visible:rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#08788c] sm:gap-5"
           href={`/shop/${encodeURIComponent(category.slug)}`}
           key={category.slug}
         >
-          <span className="relative block aspect-square w-full overflow-hidden bg-white sm:aspect-[3/2]">
+          <span className="relative block aspect-square w-full overflow-hidden rounded-full bg-[#f5f5f5] [&_img]:mix-blend-multiply">
             <CategoryImage
               key={category.image}
               src={category.image}
-              sizes="(min-width: 1280px) 434px, (min-width: 640px) 48vw, 45vw"
+              sizes="(min-width: 640px) 300px, 45vw"
               loading={index < eagerImages ? "eager" : "lazy"}
               fit="contain"
             />

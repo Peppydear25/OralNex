@@ -90,19 +90,6 @@
   margin-inline: auto;
 }
 
-.home-hero::before {
-  content: "";
-  position: absolute;
-  width: 105%;
-  aspect-ratio: 1;
-  right: -55%;
-  top: -35%;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #d7eef0, #b8dfe3);
-  pointer-events: none;
-  z-index: 0;
-}
-
 /* Align homepage navigation with the centered storefront content. */
 .homepage > header > div {
   width: calc(100% - 2 * clamp(1rem, 4vw, 5rem));
