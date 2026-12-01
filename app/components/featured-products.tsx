@@ -43,7 +43,11 @@ export function FeaturedProducts({ products }: { products: Product[] }) {
   if (featured.length === 0) return null;
 
   return (
-    <section className="bg-[#f5f5f5] py-12 sm:py-16" aria-labelledby="featured-products-title">
+    <section
+      data-home-reveal
+      className="bg-[#f5f5f5] py-12 sm:py-16"
+      aria-labelledby="featured-products-title"
+    >
       <div className="home-container">
         <div className="mb-7 text-center sm:mb-9">
           <h2

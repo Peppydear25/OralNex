@@ -25,7 +25,7 @@ export function CategoryCards({
     >
       {collections.map((category, index) => (
         <Link
-          className="group flex w-full max-w-[300px] min-w-0 flex-col items-center gap-4 text-center text-[#172d36] no-underline focus-visible:rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#08788c] sm:gap-5"
+          className="group flex w-full max-w-[300px] min-w-0 flex-col items-center gap-4 text-center text-[#172d36] no-underline focus-visible:rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#08788c] sm:gap-5 [&_img]:motion-safe:transition-transform [&_img]:motion-safe:duration-500 [&_img]:motion-safe:group-hover:scale-105 [&_img]:motion-safe:group-focus-visible:scale-105"
           href={`/shop/${encodeURIComponent(category.slug)}`}
           key={category.slug}
         >

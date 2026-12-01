@@ -4,6 +4,7 @@ import { FileText, Phone, ShoppingBasket } from "lucide-react";
 import { StaticHero } from "./components/static-hero";
 import { CategoryCards } from "./components/category-cards";
 import { FeaturedProducts } from "./components/featured-products";
+import { HomeMotion } from "./components/home-motion";
 import { SiteFooter } from "./components/site-footer";
 import { SiteHeader } from "./components/site-header";
 import { getPublicCatalog } from "./data/server-catalog";
@@ -20,6 +21,7 @@ export default async function Home() {
 
   return (
     <main className="homepage min-w-0 w-full overflow-x-clip">
+      <HomeMotion />
       <SiteHeader />
 
       <section className="w-full overflow-hidden" aria-label="Shop nitrile gloves and face masks">
@@ -27,6 +29,7 @@ export default async function Home() {
       </section>
 
       <section
+        data-home-reveal
         className="home-container relative isolate my-12 py-8 sm:my-16 sm:py-12"
         id="categories"
         aria-labelledby="categories-title"
@@ -49,7 +52,11 @@ export default async function Home() {
 
       {catalog && <FeaturedProducts products={catalog.products} />}
 
-      <section className="bg-[#ffffff] py-12 sm:py-16" aria-labelledby="product-spotlight-title">
+      <section
+        data-home-reveal
+        className="bg-[#ffffff] py-12 sm:py-16"
+        aria-labelledby="product-spotlight-title"
+      >
         <div className="mx-auto grid w-[calc(100%-2rem)] max-w-[1304px] items-center gap-8 sm:w-[calc(100%-3rem)] lg:grid-cols-2 lg:gap-10">
           <Image
             src="/product-spotlight.jpeg"
@@ -78,7 +85,11 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="home-container my-14 sm:my-20" aria-labelledby="why-choose-oralnex-title">
+      <section
+        data-home-reveal
+        className="home-container my-14 sm:my-20"
+        aria-labelledby="why-choose-oralnex-title"
+      >
         <div className="mb-8 text-center sm:mb-10">
           <h2
             id="why-choose-oralnex-title"
