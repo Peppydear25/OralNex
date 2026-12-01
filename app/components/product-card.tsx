@@ -19,6 +19,12 @@ export function ProductCard({
       className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white text-[#172d36] no-underline shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#08788c] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
       <div className="relative aspect-[5/4] overflow-hidden border-b border-slate-100 bg-[#f5f8fa]">
+        <span
+          className={`absolute top-2 right-2 z-10 rounded-full px-2 py-1 text-[10px] font-semibold shadow-sm sm:top-3 sm:right-3 sm:text-xs ${product.stock ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-600"}`}
+        >
+          <span aria-hidden="true">● </span>
+          {product.stock ? "In stock" : "Out of stock"}
+        </span>
         <CategoryImage
           src={product.image}
           alt=""
@@ -44,7 +50,7 @@ export function ProductCard({
             </span>
           </div>
         )}
-        <div className="mt-1 flex flex-wrap items-end justify-between gap-x-2 gap-y-2 border-t border-slate-100 pt-2 sm:mt-2 sm:pt-2">
+        <div className="mt-1 border-t border-slate-100 pt-2 sm:mt-2 sm:pt-2">
           <div>
             <div className="flex flex-wrap items-baseline gap-x-1">
               <strong className="text-lg font-bold text-[#172d36] sm:text-2xl">
@@ -52,24 +58,12 @@ export function ProductCard({
               </strong>
               {product.packaging && <span className="text-xs text-slate-400">/ box</span>}
             </div>
-            {product.packaging && (
-              <p className="text-[10px] text-slate-400 sm:text-xs">
-                {currencyFormatter.format(product.price * product.packaging.boxesPerCarton)} per
-                carton
-              </p>
-            )}
             {product.oldPrice && product.oldPrice > product.price && (
               <del className="text-xs text-slate-400">
                 {currencyFormatter.format(product.oldPrice)}
               </del>
             )}
           </div>
-          <span
-            className={`rounded-full px-2 py-0.5 text-[10px] font-semibold whitespace-nowrap sm:text-xs ${product.stock ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"}`}
-          >
-            <span aria-hidden="true">● </span>
-            {product.stock ? "In stock" : "Out of stock"}
-          </span>
         </div>
         <div className="mt-auto pt-4">
           <span className="flex min-h-10 items-center justify-center gap-2 rounded-xl bg-[#08788c] px-2 text-xs font-semibold text-white transition-colors group-hover:bg-[#066678] sm:min-h-11 sm:text-sm">

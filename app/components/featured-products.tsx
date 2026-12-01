@@ -85,6 +85,12 @@ export function FeaturedProducts({ products }: { products: Product[] }) {
                   className="relative block aspect-[5/4] overflow-hidden border-b border-slate-100 bg-[#f5f8fa]"
                   aria-label={`View ${product.name}`}
                 >
+                  <span
+                    className={`absolute top-2 right-2 z-10 rounded-full px-2 py-1 text-[10px] font-semibold shadow-sm sm:top-3 sm:right-3 sm:text-xs ${product.stock ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-600"}`}
+                  >
+                    <span aria-hidden="true">● </span>
+                    {product.stock ? "In stock" : "Out of stock"}
+                  </span>
                   <CategoryImage
                     src={product.image}
                     alt=""
@@ -114,7 +120,7 @@ export function FeaturedProducts({ products }: { products: Product[] }) {
                       </span>
                     </div>
                   )}
-                  <div className="mt-1 flex flex-wrap items-end justify-between gap-x-2 gap-y-2 border-t border-slate-100 pt-2 sm:mt-2 sm:pt-2">
+                  <div className="mt-1 border-t border-slate-100 pt-2 sm:mt-2 sm:pt-2">
                     <div>
                       <div className="flex flex-wrap items-baseline gap-x-1">
                         <strong className="text-lg font-bold text-[#172d36] sm:text-2xl">
@@ -122,33 +128,13 @@ export function FeaturedProducts({ products }: { products: Product[] }) {
                         </strong>
                         {product.packaging && <span className="text-xs text-slate-400">/ box</span>}
                       </div>
-                      {product.packaging && (
-                        <p className="text-[10px] text-slate-400 sm:text-xs">
-                          {currencyFormatter.format(
-                            product.price * product.packaging.boxesPerCarton,
-                          )}{" "}
-                          per carton
-                        </p>
-                      )}
                       {product.oldPrice && product.oldPrice > product.price && (
                         <del className="text-xs text-slate-400">
                           {currencyFormatter.format(product.oldPrice)}
                         </del>
                       )}
                     </div>
-                    <span
-                      className={`rounded-full px-2 py-0.5 text-[10px] font-semibold whitespace-nowrap sm:text-xs ${product.stock ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"}`}
-                    >
-                      <span aria-hidden="true">● </span>
-                      {product.stock ? "In stock" : "Out of stock"}
-                    </span>
                   </div>
-                  <Link
-                    href={`/products/${encodeURIComponent(product.slug)}`}
-                    className="mt-auto self-center pt-4 text-center text-xs font-semibold text-[#08788c] no-underline hover:text-[#066678] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#08788c] sm:text-sm"
-                  >
-                    View Details <span aria-hidden="true">→</span>
-                  </Link>
                 </div>
               </article>
             ))}
