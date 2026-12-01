@@ -85,12 +85,6 @@ export function FeaturedProducts({ products }: { products: Product[] }) {
                   className="relative block aspect-[5/4] overflow-hidden border-b border-slate-100 bg-[#f5f8fa]"
                   aria-label={`View ${product.name}`}
                 >
-                  <span
-                    className={`absolute top-2 right-2 z-10 rounded-full px-2 py-1 text-[10px] font-semibold shadow-sm sm:top-3 sm:right-3 sm:text-xs ${product.stock ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-600"}`}
-                  >
-                    <span aria-hidden="true">● </span>
-                    {product.stock ? "In stock" : "Out of stock"}
-                  </span>
                   <CategoryImage
                     src={product.image}
                     alt=""
@@ -99,9 +93,17 @@ export function FeaturedProducts({ products }: { products: Product[] }) {
                   />
                 </Link>
                 <div className="flex flex-1 flex-col px-3 py-4 sm:px-6 sm:py-6">
-                  <p className="text-[10px] font-bold tracking-[0.12em] text-slate-400 uppercase sm:text-xs">
-                    {product.category}
-                  </p>
+                  <div className="flex items-center justify-between gap-1.5">
+                    <p className="text-[10px] font-bold tracking-[0.12em] text-slate-400 uppercase sm:text-xs">
+                      {product.category}
+                    </p>
+                    <span
+                      className={`shrink-0 rounded-full px-1.5 py-0.5 text-[9px] font-semibold whitespace-nowrap sm:px-2 sm:text-xs ${product.stock ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-600"}`}
+                    >
+                      <span aria-hidden="true">● </span>
+                      {product.stock ? "In stock" : "Out of stock"}
+                    </span>
+                  </div>
                   <h3 className="mt-1.5 text-sm font-semibold leading-5 sm:text-lg sm:leading-6">
                     <Link
                       href={`/products/${encodeURIComponent(product.slug)}`}

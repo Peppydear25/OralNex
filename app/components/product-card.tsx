@@ -19,12 +19,6 @@ export function ProductCard({
       className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white text-[#172d36] no-underline shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#08788c] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
       <div className="relative aspect-[5/4] overflow-hidden border-b border-slate-100 bg-[#f5f8fa]">
-        <span
-          className={`absolute top-2 right-2 z-10 rounded-full px-2 py-1 text-[10px] font-semibold shadow-sm sm:top-3 sm:right-3 sm:text-xs ${product.stock ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-600"}`}
-        >
-          <span aria-hidden="true">● </span>
-          {product.stock ? "In stock" : "Out of stock"}
-        </span>
         <CategoryImage
           src={product.image}
           alt=""
@@ -34,9 +28,17 @@ export function ProductCard({
         />
       </div>
       <div className="flex flex-1 flex-col px-3 py-4 sm:px-6 sm:py-6">
-        <p className="text-[10px] font-bold tracking-[0.12em] text-slate-400 uppercase sm:text-xs">
-          {product.category}
-        </p>
+        <div className="flex items-center justify-between gap-1.5">
+          <p className="text-[10px] font-bold tracking-[0.12em] text-slate-400 uppercase sm:text-xs">
+            {product.category}
+          </p>
+          <span
+            className={`shrink-0 rounded-full px-1.5 py-0.5 text-[9px] font-semibold whitespace-nowrap sm:px-2 sm:text-xs ${product.stock ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-600"}`}
+          >
+            <span aria-hidden="true">● </span>
+            {product.stock ? "In stock" : "Out of stock"}
+          </span>
+        </div>
         <h2 className="mt-1.5 text-sm font-semibold leading-5 text-[#172d36] sm:text-lg sm:leading-6">
           {productName}
         </h2>
