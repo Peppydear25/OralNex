@@ -14,11 +14,12 @@ export function ProductCard({
   const productName = /^oralnex\b/i.test(product.name) ? product.name : `OralNex ${product.name}`;
 
   return (
-    <Link
-      href={`/products/${product.slug}`}
-      className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white text-[#172d36] no-underline shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#08788c] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-    >
-      <div className="relative aspect-[5/4] overflow-hidden border-b border-slate-100 bg-[#f5f8fa]">
+    <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white text-[#172d36] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+      <Link
+        href={`/products/${encodeURIComponent(product.slug)}`}
+        aria-label={`View ${productName}`}
+        className="relative block aspect-[5/4] overflow-hidden border-b border-slate-100 bg-[#f5f8fa] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#08788c]"
+      >
         <CategoryImage
           src={product.image}
           alt=""
@@ -26,7 +27,7 @@ export function ProductCard({
           loading={eagerImage ? "eager" : "lazy"}
           sizes="(min-width: 1280px) 380px, (min-width: 1024px) 31vw, (min-width: 640px) 48vw, 45vw"
         />
-      </div>
+      </Link>
       <div className="flex flex-1 flex-col px-3 py-4 sm:px-6 sm:py-6">
         <div className="flex items-center justify-between gap-1.5">
           <p className="text-[10px] font-bold tracking-[0.12em] text-slate-400 uppercase sm:text-xs">
@@ -40,7 +41,12 @@ export function ProductCard({
           </span>
         </div>
         <h2 className="mt-1.5 text-sm font-semibold leading-5 text-[#172d36] sm:text-lg sm:leading-6">
-          {productName}
+          <Link
+            href={`/products/${encodeURIComponent(product.slug)}`}
+            className="text-[#172d36] no-underline hover:text-[#08788c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#08788c]"
+          >
+            {productName}
+          </Link>
         </h2>
         {product.packaging && (
           <div className="mt-3 flex flex-wrap gap-1.5 text-[10px] font-semibold text-slate-600 sm:text-xs">
@@ -67,12 +73,13 @@ export function ProductCard({
             )}
           </div>
         </div>
-        <div className="mt-auto pt-4">
-          <span className="flex min-h-10 items-center justify-center gap-2 rounded-xl bg-[#08788c] px-2 text-xs font-semibold text-white transition-colors group-hover:bg-[#066678] sm:min-h-11 sm:text-sm">
-            View Details <span aria-hidden="true">→</span>
-          </span>
-        </div>
+        <Link
+          href={`/products/${encodeURIComponent(product.slug)}`}
+          className="mt-auto flex min-h-11 items-center justify-center gap-2 pt-3 text-center text-xs font-semibold text-[#08788c] no-underline hover:text-[#066678] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#08788c] sm:text-sm"
+        >
+          View Details <span aria-hidden="true">→</span>
+        </Link>
       </div>
-    </Link>
+    </article>
   );
 }
