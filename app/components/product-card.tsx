@@ -22,7 +22,7 @@ export function ProductCard({
         <CategoryImage
           src={product.image}
           alt=""
-          fit="contain"
+          fit="cover"
           loading={eagerImage ? "eager" : "lazy"}
           sizes="(min-width: 1280px) 380px, (min-width: 1024px) 31vw, (min-width: 640px) 48vw, 45vw"
         />

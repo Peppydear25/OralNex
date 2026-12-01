@@ -89,7 +89,7 @@ export function FeaturedProducts({ products }: { products: Product[] }) {
                     src={product.image}
                     alt=""
                     sizes="(min-width: 1280px) 350px, (min-width: 640px) 48vw, 45vw"
-                    fit="contain"
+                    fit="cover"
                   />
                 </Link>
                 <div className="flex flex-1 flex-col px-3 py-4 sm:px-6 sm:py-6">
