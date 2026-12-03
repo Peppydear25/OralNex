@@ -5,7 +5,6 @@ import type { Product } from "../../data/catalog";
 import { useCart } from "../../data/cart-store";
 import { getIncreasingBulkTiers, getLinePricing } from "../../lib/pricing";
 import {
-  getInitialOptionSelection,
   getProductOptions,
   getSelectionInventory,
   isOptionValueAvailable,
@@ -14,15 +13,23 @@ import {
 
 const currencyFormatter = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 
-export function PurchasePanel({ product }: { product: Product }) {
+export function PurchasePanel({
+  product,
+  selectedOptions,
+  setSelectedOptions,
+}: {
+  product: Product;
+  selectedOptions: Record<string, string>;
+  setSelectedOptions: React.Dispatch<React.SetStateAction<Record<string, string>>>;
+}) {
   const [quantity, setQuantity] = useState(1);
   const productOptions = getProductOptions(product);
-  const selectableOptions = productOptions.filter((option) => option.values.length > 1);
-  const fixedOptions = productOptions.filter(
-    (option) => option.values.length === 1 && option.name.trim().toLowerCase() !== "size",
+  const selectableOptions = productOptions.filter(
+    (option) => option.values.length > 1 && option.name.trim().toLowerCase() !== "color",
   );
-  const [selectedOptions, setSelectedOptions] = useState<Record<string, string>>(() =>
-    getInitialOptionSelection(product),
+  const fixedOptions = productOptions.filter(
+    (option) =>
+      option.values.length === 1 && !["size", "color"].includes(option.name.trim().toLowerCase()),
   );
   const [notice, setNotice] = useState<{ message: string; tone: "success" | "warning" } | null>(
     null,
