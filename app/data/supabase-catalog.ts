@@ -94,7 +94,9 @@ function catalogMediaUrl(path: string) {
 export async function loadSupabaseCatalog(client?: SupabaseClient) {
   const supabase = client ?? createClient();
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 15_000);
+  // Allow the HTTP client's two 5-second attempts (plus retry delay) to finish.
+  // The outer deadline still bounds clients that do not use fetchWithRetry.
+  const timeout = setTimeout(() => controller.abort(), 30_000);
   try {
     const [categories, products, images, variants, features, specifications, bulkTiers] =
       await Promise.all([

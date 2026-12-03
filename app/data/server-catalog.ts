@@ -74,20 +74,20 @@ export const getPublicCatalog = cache(async (): Promise<CatalogState | null> => 
   await connection();
 
   const { url, publishableKey } = getSupabaseConfig();
+  const scope = createHash("sha256").update(`${url}\0${publishableKey}`).digest("hex");
   try {
-    const scope = createHash("sha256").update(`${url}\0${publishableKey}`).digest("hex");
     const result = await loadPublicCatalog(scope);
     if (result.catalog) {
       lastGood = { scope, catalog: result.catalog, readAt: result.readAt };
       return result.catalog;
     }
-    // A short, bounded last-good fallback for this public catalog only.
-    // Checkout still reads live prices and stock and does not use this fallback.
-    if (lastGood?.scope === scope && Date.now() - lastGood.readAt < 300_000)
-      return lastGood.catalog;
     return null;
   } catch (error) {
     reportServiceFailure("catalog.load", error);
+    // Checkout still reads live prices and stock; only the public catalog may
+    // briefly use a recent successful read during a service outage.
+    if (lastGood?.scope === scope && Date.now() - lastGood.readAt < 300_000)
+      return lastGood.catalog;
     return null;
   }
 });

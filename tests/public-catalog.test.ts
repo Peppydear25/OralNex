@@ -40,10 +40,10 @@ it("caches only anonymous catalog reads with short revalidation", async () => {
   expect(load).toHaveBeenCalledWith({ anonymous: true });
 });
 
-it("returns an explicit failure without throwing into Next's background revalidator", async () => {
+it("rejects failed refreshes so Next does not cache an empty catalog", async () => {
   load.mockResolvedValue({ catalog: null, error: new Error("unavailable") });
   const cachedRead = cached.mock.calls[0][0];
-  await expect(cachedRead("scope")).resolves.toMatchObject({ catalog: null });
+  await expect(cachedRead("scope")).rejects.toThrow("The public catalog refresh failed.");
 });
 
 it("serves last-good data briefly, then fails closed during a continued outage", async () => {
@@ -70,7 +70,9 @@ it("logs the failed catalog query and sanitized provider message in development"
     diagnostic: { table: "products", status: 400 },
   });
   try {
-    await cached.mock.calls[0][0]("scope");
+    await expect(cached.mock.calls[0][0]("scope")).rejects.toThrow(
+      "The public catalog refresh failed.",
+    );
     expect(warn).toHaveBeenCalledWith(
       expect.stringContaining("table=products status=400 code=42703"),
     );
