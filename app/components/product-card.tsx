@@ -54,7 +54,7 @@ export function ProductCard({
               {product.packaging.piecesPerBox} / Box
             </span>
             <span className="rounded-md bg-slate-100 px-2 py-1">
-              {product.packaging.boxesPerCarton} Boxes / Carton
+              {product.packaging.boxesPerCarton} Boxes / Case
             </span>
           </div>
         )}

@@ -85,3 +85,25 @@ it("logs the failed catalog query and sanitized provider message in development"
     vi.unstubAllEnvs();
   }
 });
+
+it("summarizes an upstream HTML error without dumping the page", async () => {
+  vi.stubEnv("NODE_ENV", "development");
+  const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+  load.mockResolvedValue({
+    catalog: null,
+    error: { message: "<!DOCTYPE html><html><title>Invalid SSL certificate</title></html>" },
+    diagnostic: { table: "categories", status: 526 },
+  });
+  try {
+    await expect(cached.mock.calls[0][0]("scope")).rejects.toThrow();
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringContaining(
+        "status=526 code=unknown message=Upstream returned an HTML error page",
+      ),
+    );
+    expect(warn.mock.calls[0][0]).not.toContain("DOCTYPE");
+  } finally {
+    warn.mockRestore();
+    vi.unstubAllEnvs();
+  }
+});

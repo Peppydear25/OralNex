@@ -5,7 +5,8 @@ export async function fetchWithRetry(input: RequestInfo | URL, init: RequestInit
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       const response = await fetchWithTimeout(input, init, 5_000);
-      if (attempt === 1 || ![500, 502, 503, 504].includes(response.status)) return response;
+      // Cloudflare can briefly return 526 while a service certificate rotates.
+      if (attempt === 1 || ![500, 502, 503, 504, 526].includes(response.status)) return response;
       await response.body?.cancel();
     } catch (error) {
       if (

@@ -33,7 +33,9 @@ const loadPublicCatalog = unstable_cache(
           const code = error && "code" in error ? String(error.code ?? "") : "";
           const message = error && "message" in error ? String(error.message) : "Unknown error";
           // Do not print URLs, tokens, or email addresses that may appear in provider errors.
-          const safeMessage = message
+          const safeMessage = (
+            message.trimStart().startsWith("<") ? "Upstream returned an HTML error page" : message
+          )
             .replace(/https?:\/\/\S+/gi, "[URL removed]")
             .replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi, "[email removed]")
             .replace(/\b(?:bearer\s+|apikey[=: ]+)[^\s,;]+/gi, "[credential removed]")

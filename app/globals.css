@@ -142,24 +142,6 @@
   -webkit-appearance: none;
 }
 
-.home-benefits-track {
-  transform: translateX(calc(var(--benefit-index) * -100%));
-}
-
-@media (min-width: 768px) {
-  .home-benefits-track {
-    transform: none;
-  }
-}
-
-@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
-  .home-benefits-track {
-    flex-direction: column;
-    gap: 1.5rem;
-    transform: none;
-  }
-}
-
 @keyframes product-detail-accent {
   from {
     transform: scaleX(0);

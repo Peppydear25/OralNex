@@ -6,7 +6,7 @@ export function StaticHero() {
   return (
     <div className="w-full overflow-hidden bg-[#216d7a] text-white">
       <div className="grid w-full items-center lg:min-h-[720px] lg:grid-cols-[54%_46%]">
-        <div className="home-hero-image relative mx-auto h-[min(70vw,320px)] w-full max-w-[420px] overflow-hidden lg:ml-0 lg:h-[720px] lg:max-w-none">
+        <div className="home-hero-image relative mx-auto h-[min(68vw,320px)] w-full max-w-[420px] overflow-hidden lg:ml-0 lg:h-[720px] lg:max-w-none">
           <Image
             src="/hero-product-boxes.png"
             alt="OralNex surgical face mask and nitrile glove boxes"
@@ -14,17 +14,17 @@ export function StaticHero() {
             height={1024}
             loading="eager"
             fetchPriority="high"
-            sizes="(min-width: 1278px) 690px, (min-width: 1024px) 54vw, (min-width: 420px) 420px, 100vw"
-            className="absolute left-1/2 top-1/2 block h-auto w-full max-w-[760px] -translate-x-1/2 -translate-y-1/2"
+            sizes="(min-width: 1400px) 670px, (min-width: 1024px) 48vw, (min-width: 420px) 360px, 86vw"
+            className="absolute left-1/2 top-1/2 block h-auto w-[86%] max-w-[720px] -translate-x-1/2 -translate-y-1/2 lg:w-[88%]"
           />
         </div>
         <div className="home-hero-copy mx-auto flex w-full max-w-[620px] flex-col items-center px-6 pb-7 pt-2 text-center sm:px-8 sm:pb-12 lg:items-start lg:py-12 lg:pl-6 lg:pr-10 lg:text-left">
           <h1 className="text-[clamp(1.75rem,7.7vw,2.5rem)] font-medium leading-[1.12] tracking-tight lg:text-[clamp(2.5rem,4vw,3.5rem)]">
             Protection You
             <br />
-            Can Trust for Every
+            Can Trust for
             <br />
-            Everyday Need
+            Everyday Needs
           </h1>
           <p className="mt-4 max-w-[38ch] text-sm leading-6 text-white/90 sm:text-base lg:mt-7 lg:text-lg lg:leading-7 xl:text-xl">
             High-quality surgical face masks and nitrile exam gloves for comfort and protection.
