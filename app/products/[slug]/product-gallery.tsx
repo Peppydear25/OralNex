@@ -31,7 +31,7 @@ export function ProductGallery({
     <div>
       <div className="group relative h-[400px] w-full max-w-[620px] overflow-hidden rounded-2xl bg-slate-50 max-sm:h-[280px]">
         <Image
-          className="z-10 object-cover object-center transition-transform duration-500 motion-safe:group-hover:scale-[1.015]"
+          className="z-10 object-cover object-center"
           src={activeImage}
           alt={`${name} – image ${selected + 1}`}
           fill

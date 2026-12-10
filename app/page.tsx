@@ -10,7 +10,7 @@ import { SiteHeader } from "./components/site-header";
 import { getPublicCatalog } from "./data/server-catalog";
 
 export const metadata: Metadata = {
-  title: "Nitrile Exam Gloves & Surgical Face Masks",
+  title: "Home",
   description:
     "Shop nitrile examination gloves and disposable surgical face masks for dental practices, clinics, and everyday care at OralNex.",
   alternates: { canonical: "/" },
