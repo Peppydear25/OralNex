@@ -4,7 +4,7 @@ import { SiteHeader } from "../components/site-header";
 import { ContactForm } from "./contact-form";
 
 export const metadata: Metadata = {
-  title: "Contact Us",
+  title: "Contact Our Dental & Medical Supply Team",
   description: "Contact OralNex with questions about products, orders, or delivery.",
   alternates: { canonical: "/contact" },
 };

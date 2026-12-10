@@ -4,7 +4,7 @@ import { SiteHeader } from "../components/site-header";
 import { AboutContent } from "./about-content";
 
 export const metadata: Metadata = {
-  title: "Our Story",
+  title: "About Our Dental & Medical Supply Store",
   description:
     "Learn about OralNex, an online store for nitrile examination gloves and disposable surgical face masks. Explore our products, ordering details, and customer support.",
   alternates: { canonical: "/about" },

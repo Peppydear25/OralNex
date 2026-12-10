@@ -27,7 +27,7 @@ export async function generateMetadata({
   const product = await getProduct(slug);
   if (!product || product.status === "draft") return { robots: { index: false, follow: false } };
   return {
-    title: `${product.name} | Dental & Medical Supplies`,
+    title: product.name,
     description: product.description.slice(0, 160),
     alternates: { canonical: `/products/${product.slug}` },
     openGraph: {
