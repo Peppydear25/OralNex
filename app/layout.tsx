@@ -86,9 +86,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     address: {
       "@type": "PostalAddress",
       streetAddress: BUSINESS_ADDRESS.street,
-      addressLocality: "San Angelo",
+      addressLocality: "Venus",
       addressRegion: "TX",
-      postalCode: "76901",
+      postalCode: "76084",
       addressCountry: "US",
     },
   };
